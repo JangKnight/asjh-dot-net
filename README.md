@@ -1,6 +1,6 @@
 https://anthonysjhenry.net
     |    
-    ---ledger.anthonysjhenry.net
-        |
-        --- /healthz
-        --- /boots
+    --- https://ledger.anthonysjhenry.net
+         |
+         --- /healthz
+         --- /boots
