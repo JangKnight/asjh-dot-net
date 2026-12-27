@@ -1,0 +1,18 @@
+ledger.anthonysjhenry.net {
+    reverse_proxy server:4000
+}
+
+anthonysjhenry.net, www.anthonysjhenry.net {
+	@blocked {
+		path *.env* *config* *robots.txt*
+	}
+
+	handle @blocked {
+		respond 403
+	}
+
+	handle {
+        respond "asjh-dot-net" 200
+    }
+
+}

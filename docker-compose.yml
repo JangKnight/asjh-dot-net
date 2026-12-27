@@ -1,0 +1,57 @@
+services:
+    caddy:
+        profiles: ["tls"]
+        image: caddy:2-alpine
+        restart: "always"
+        networks:
+            - app_net
+        ports:
+            - "80:80"
+            - "443:443"
+        volumes:
+            - ./Caddyfile:/etc/caddy/Caddyfile:ro
+            - caddy_data:/data
+            - caddy_config:/config
+        depends_on:
+            - server
+
+    server:
+        env_file:
+            - .env
+        build:
+            context: .
+            dockerfile: Dockerfile
+        restart: "always"
+        networks:
+            - app_net
+        #ports: ["127.0.0.1:4000:4000"]
+        expose:
+            - "4000"
+        depends_on:
+            db:
+                condition: service_healthy
+
+    db:
+        image: postgres:18-alpine
+        container_name: eventsdb
+        restart: "always"
+        networks:
+            - app_net
+        env_file:
+            - .env
+        volumes:
+            - postgres_data:/var/lib/postgresql
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+            interval: 10s
+            timeout: 5s
+            retries: 10
+
+networks:
+    app_net:
+        driver: bridge
+
+volumes:
+    postgres_data:
+    caddy_data:
+    caddy_config:
