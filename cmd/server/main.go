@@ -66,6 +66,17 @@ func run() error {
 	// register routes on native ServeMux
 	mux := http.NewServeMux()
 
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"service": "boot-ledger",
+			"endpoints": map[string]string{
+				"health": "/healthz",
+				"boots":  "/boots",
+			},
+		})
+	})
+
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		reqCtx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
 		defer cancel()
