@@ -11,8 +11,13 @@ anthonysjhenry.net, www.anthonysjhenry.net {
 		respond 403
 	}
 
-	handle {
-        respond "asjh-dot-net" 200
+    handle {
+        header Content-Type "text/html; charset=utf-8"
+        respond <<HTML
+            <!doctype html>
+            <a href="https://github.com/JangKnight/asjh-dot-net">asjh-dot-net (Github)</a><br>
+            <a href="https://ledger.anthonysjhenry.net">Ledger (Boot Events)</a>
+            HTML 200
     }
 
 }

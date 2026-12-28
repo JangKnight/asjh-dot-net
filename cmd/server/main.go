@@ -34,7 +34,7 @@ func run() error {
 		port = "4000"
 	}
 
-	// info: cancel automatically on SIGTERM (docker stop) or SIGINT (Ctrl+C)
+	// instant stop on SIGTERM (docker stop) or SIGINT (Ctrl+C)
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
 	defer stop()
 
