@@ -1,8 +1,21 @@
+(favicon) {
+	handle /favicon.ico {
+		root * /srv
+		file_server
+	}
+}
+
 ledger.anthonysjhenry.net {
-    reverse_proxy server:4000
+	import favicon
+
+	handle {
+		reverse_proxy server:4000
+	}
 }
 
 anthonysjhenry.net, www.anthonysjhenry.net {
+	import favicon
+
 	@blocked {
 		path *.env* *config* *robots.txt*
 	}
@@ -11,13 +24,16 @@ anthonysjhenry.net, www.anthonysjhenry.net {
 		respond 403
 	}
 
-    handle {
-        header Content-Type "text/html; charset=utf-8"
-        respond <<HTML
-            <!doctype html>
-            <a href="https://github.com/JangKnight/asjh-dot-net">asjh-dot-net (Github)</a><br>
-            <a href="https://ledger.anthonysjhenry.net">Ledger (Boot Events)</a>
-            HTML 200
-    }
-
+	handle {
+		header Content-Type "text/html; charset=utf-8"
+		respond <<HTML
+			<!doctype html>
+			<style>
+				body { background: #000; color: #0f0; }
+				a, a:visited { color: #0f0; }
+			</style>
+			<a href="https://github.com/JangKnight/asjh-dot-net">asjh-dot-net (Github)</a><br>
+			<a href="https://ledger.anthonysjhenry.net">Ledger (Boot Events)</a>
+			HTML 200
+	}
 }
