@@ -5,6 +5,19 @@
 	}
 }
 
+about.anthonysjhenry.net {
+    import favicon
+
+    handle / {
+        rewrite * /about
+        reverse_proxy server:4000
+    }
+
+    handle {
+        respond 404
+    }
+}
+
 ledger.anthonysjhenry.net {
 	import favicon
 
