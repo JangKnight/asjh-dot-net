@@ -6,16 +6,17 @@
 }
 
 about.anthonysjhenry.net {
-    import favicon
+	import favicon
 
-    handle / {
-        rewrite * /about
-        reverse_proxy server:4000
-    }
+	handle / {
+		root * /srv/site
+		rewrite * /about.html
+		file_server
+	}
 
-    handle {
-        respond 404
-    }
+	handle {
+		respond 404
+	}
 }
 
 ledger.anthonysjhenry.net {
@@ -37,16 +38,14 @@ anthonysjhenry.net, www.anthonysjhenry.net {
 		respond 403
 	}
 
+	@about path /about /about/
+	handle @about {
+		redir https://about.anthonysjhenry.net 308
+	}
+
 	handle {
-		header Content-Type "text/html; charset=utf-8"
-		respond <<HTML
-			<!doctype html>
-			<style>
-				body { background: #000; color: #0f0; }
-				a, a:visited { color: #0f0; }
-			</style>
-			<a href="https://github.com/JangKnight/asjh-dot-net">asjh-dot-net (Github)</a><br>
-			<a href="https://ledger.anthonysjhenry.net">Ledger (Boot Events)</a>
-			HTML 200
+		root * /srv/site
+		try_files {path} {path}.html {path}/index.html
+		file_server
 	}
 }

@@ -77,11 +77,6 @@ func run() error {
 		})
 	})
 
-	mux.HandleFunc("GET /about", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		_, _ = w.Write([]byte("Anthony Henry\nPlatform Engineer\nanthen633@gmail.com\n"))
-	})
-
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		reqCtx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
 		defer cancel()

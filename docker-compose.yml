@@ -11,6 +11,7 @@ services:
         volumes:
             - ./Caddyfile:/etc/caddy/Caddyfile:ro
             - ./favicon.ico:/srv/favicon.ico:ro
+            - ./site:/srv/site:ro
             - caddy_data:/data
             - caddy_config:/config
         depends_on:

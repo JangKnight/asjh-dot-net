@@ -55,6 +55,14 @@ jobs:
 
           scp docker-compose.yml Caddyfile favicon.ico "${USER}@${HOST}:${DEPLOY_PATH}/"
 
+          # static site sync: remove old files and copy new ones
+          tar -C site -cf - . | ssh "${USER}@${HOST}" "
+              set -euo pipefail
+              mkdir -p '${DEPLOY_PATH}/site'
+              find '${DEPLOY_PATH}/site' -mindepth 1 -delete
+              tar -C '${DEPLOY_PATH}/site' -xf -
+          "
+
           ssh "${USER}@${HOST}" "
               set -euo pipefail
               cd ${DEPLOY_PATH}
