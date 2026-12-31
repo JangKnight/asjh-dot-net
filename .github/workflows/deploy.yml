@@ -53,6 +53,7 @@ jobs:
           ssh "${USER}@${HOST}" "
             set -euo pipefail
             cd ${DEPLOY_PATH}
+            docker compose --profile tls down
             docker compose --profile tls pull
             docker compose --profile tls up -d
             docker image prune -f
