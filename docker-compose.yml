@@ -17,11 +17,9 @@ services:
             - server
 
     server:
+        image: ghcr.io/jangknight/asjh-dot-net/server:latest
         env_file:
             - .env
-        build:
-            context: .
-            dockerfile: Dockerfile
         restart: "always"
         networks:
             - app_net
